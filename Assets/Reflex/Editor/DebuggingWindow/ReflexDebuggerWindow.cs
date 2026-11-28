@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Reflex.Core;
+using Reflex.Editor.DebuggingWindow.DefineSymbolsManagement;
 using Reflex.Extensions;
 using Reflex.Injectors;
 using Reflex.Resolvers;
@@ -213,8 +214,8 @@ namespace Reflex.Editor.DebuggingWindow
         {
             Repaint();
             InitIfNeeded();
-            
-            if (UnityScriptingDefineSymbols.IsDefined("REFLEX_DEBUG"))
+
+            if (IsReflexDebuggerEnabled())
             {
                 PresentDebuggerEnabled();
             }
@@ -225,6 +226,15 @@ namespace Reflex.Editor.DebuggingWindow
             
             GUILayout.FlexibleSpace();
             PresentStatusBar();
+        }
+
+        private static bool IsReflexDebuggerEnabled()
+        {
+#if REFLEX_DEBUG
+            return true;
+#else
+            return false;
+#endif
         }
 
         private void Refresh(PlayModeStateChange _ = default)
@@ -303,17 +313,14 @@ namespace Reflex.Editor.DebuggingWindow
                     Refresh();
                 }
                 
-                var debuggerIcon = UnityScriptingDefineSymbols.IsDefined("REFLEX_DEBUG")
-                    ? EditorGUIUtility.IconContent("d_DebuggerEnabled")
-                    : EditorGUIUtility.IconContent("d_DebuggerDisabled");
-
-                debuggerIcon.tooltip = UnityScriptingDefineSymbols.IsDefined("REFLEX_DEBUG")
-                    ? "Reflex Debugger Enabled"
-                    : "Reflex Debugger Disabled";
+                var isReflexDebuggerEnabled = IsReflexDebuggerEnabled();
+                var debuggerIcon = EditorGUIUtility.IconContent(isReflexDebuggerEnabled ? "d_DebuggerEnabled" : "d_DebuggerDisabled");
+                debuggerIcon.tooltip = isReflexDebuggerEnabled ? "Reflex Debugger Enabled" : "Reflex Debugger Disabled";
                 
                 if (GUILayout.Button(debuggerIcon, Styles.StatusBarIcon, GUILayout.Width(25)))
                 {
-                    UnityScriptingDefineSymbols.Toggle("REFLEX_DEBUG", EditorUserBuildSettings.selectedBuildTargetGroup);
+                    var symbolsManager = DefineSymbolsManager.GetSymbolsManagerForCurrentlyActiveBuildStrategy();
+                    symbolsManager.ToggleSymbol("REFLEX_DEBUG");
                 }
             }
         }

@@ -31,7 +31,10 @@ namespace Reflex.Caching
 
                 if (constructor == null)
                 {
-                    constructor = constructors.MaxBy(ctor => ctor.GetParameters().Length); // Gets the constructor with most arguments
+                    // Gets the constructor with most arguments
+                    constructor = constructors
+                        .OrderByDescending(ctor => ctor.GetParameters().Length)
+                        .First();
                 }
                 
                 var parameters = constructor.GetParameters();
