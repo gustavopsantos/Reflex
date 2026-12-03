@@ -2,7 +2,8 @@
     "name": "Reflex.Editor",
     "rootNamespace": "",
     "references": [
-        "GUID:1530a967b84cfb44dbdd5e8a1989764f"
+        "GUID:1530a967b84cfb44dbdd5e8a1989764f",
+        "GUID:7d4e6c699e17e79479e67c2a382ddad3"
     ],
     "includePlatforms": [
         "Editor"
