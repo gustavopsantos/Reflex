@@ -27,9 +27,9 @@ namespace Reflex.Resolvers
 
             if (_instance == null)
             {
-                _instance = _factory.Invoke(resolvingContainer);
+                _instance = _factory.Invoke(DeclaringContainer);
                 DeclaringContainer.Disposables.TryAdd(_instance);
-                AttributeInjector.Inject(_instance, resolvingContainer);
+                AttributeInjector.Inject(_instance, DeclaringContainer);
                 Diagnosis.RegisterInstance(this, _instance);
             }
 
