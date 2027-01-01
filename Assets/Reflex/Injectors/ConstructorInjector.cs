@@ -14,7 +14,11 @@ namespace Reflex.Injectors
         
         public static object Construct(Type concrete, Container container)
         {
-            var info = TypeConstructionInfoCache.Get(concrete);
+            return Construct(concrete, TypeConstructionInfoCache.Get(concrete), container);
+        }
+
+        internal static object Construct(Type concrete, TypeConstructionInfo info, Container container)
+        {
             var constructorParameters = info.ConstructorParameterData;
             var constructorParametersLength = info.ConstructorParameterData.Length;
             var arguments = ArrayPool.Rent(constructorParametersLength);
