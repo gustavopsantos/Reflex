@@ -5,7 +5,7 @@ using Reflex.Delegates;
 
 namespace Reflex.Reflectors
 {
-    internal sealed class IL2CPPActivatorFactory : IActivatorFactory
+    internal sealed class ActivatorFactoryAOT : IActivatorFactory
     {
         public ObjectActivator GenerateActivator(Type type, ConstructorInfo constructor, MemberParamInfo[] parameters)
         {

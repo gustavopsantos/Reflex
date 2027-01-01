@@ -1,5 +1,4 @@
-using System;
-using Reflex.Utilities;
+using System.Runtime.CompilerServices;
 
 namespace Reflex.Reflectors
 {
@@ -9,13 +8,9 @@ namespace Reflex.Reflectors
 
         static ActivatorFactoryManager()
         {
-            Factory = ScriptingBackend.Current switch
-            {
-                ScriptingBackend.Backend.Mono => new MonoActivatorFactory(),
-                ScriptingBackend.Backend.IL2CPP => new IL2CPPActivatorFactory(),
-                ScriptingBackend.Backend.CoreCLR => new IL2CPPActivatorFactory(),
-                _ => throw new Exception($"UnhandledRuntimeScriptingBackend {ScriptingBackend.Current}")
-            };
+            Factory = RuntimeFeature.IsDynamicCodeSupported
+                ? new ActivatorFactoryJIT()
+                : new ActivatorFactoryAOT();
         }
     }
 }
